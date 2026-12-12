@@ -6,15 +6,15 @@
 <!-- Security: strict CSP. NOTE: when Adsterra codes are added later, extend script-src/img-src/frame-src for their domains only. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>RoomMitra — Verified Rooms for Rent Worldwide | List Your Room Free</title>
-<meta name="description" content="RoomMitra is a verified room-rent marketplace: find rooms, PG and flats for students, families and professionals worldwide, or list your room free. Owner ID verification, complaint support, tenant always free.">
+<title>RoomMitra — Verified Rooms for Rent Worldwide | List Your Room — ₹199 Verified</title>
+<meta name="description" content="RoomMitra is a verified room-rent marketplace: find rooms, PG and flats for students, families and professionals worldwide, or list your room with full ID verification for ₹199. Owner ID verification, complaint support, tenant always free.">
 <meta name="copyright" content="© 2026 Mahesh Kumar, RoomMitra. All rights reserved.">
 <meta name="author" content="Mahesh Kumar">
 <link rel="alternate" hreflang="en" href="https://abcd842323-spec.github.io/room-rent-app/">
 <link rel="alternate" hreflang="hi" href="https://abcd842323-spec.github.io/room-rent-app/?lang=hi">
 <link rel="alternate" hreflang="x-default" href="https://abcd842323-spec.github.io/room-rent-app/">
 <meta property="og:title" content="RoomMitra — Verified Rooms for Rent Worldwide">
-<meta property="og:description" content="Find a verified room or list yours free. Owner ID-checked, tenant free, complaint support built in.">
+<meta property="og:description" content="Find a verified room or list yours with ID verification (₹199). Owner ID-checked, tenant free, complaint support built in.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://abcd842323-spec.github.io/room-rent-app/">
 <script type="application/ld+json">
@@ -22,7 +22,7 @@
 {"@type":"WebSite","name":"RoomMitra","url":"https://abcd842323-spec.github.io/room-rent-app/","inLanguage":["en","hi"],"publisher":{"@type":"Person","name":"Mahesh Kumar"},"description":"Verified room-rent marketplace for tenants and owners worldwide."},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is RoomMitra free for tenants?","acceptedAnswer":{"@type":"Answer","text":"Yes. Searching, viewing and enquiring about rooms is completely free for tenants."}},
-{"@type":"Question","name":"How are owners verified?","acceptedAnswer":{"@type":"Answer","text":"Owners share a government ID type and only the last 4 digits in the form, then send the ID photo privately on WhatsApp for checking. The full ID is never shown publicly."}},
+{"@type":"Question","name":"How are owners verified?","acceptedAnswer":{"@type":"Answer","text":"Owners enter their full government ID number privately in the listing form and pay a ₹199 listing + ID verification fee. The full ID is never shown publicly or to tenants; it goes only to Mahesh Kumar privately for verification and complaint or police action if fraud happens. The ₹199 is adjusted in the first commission."}},
 {"@type":"Question","name":"What if an owner does something wrong?","acceptedAnswer":{"@type":"Answer","text":"Use the complaint form on this page. You get a complaint ID, we investigate within 24 hours, and proven fraud means the listing is removed and the badge cancelled."}}]}]}
 </script>
 <style>
@@ -102,6 +102,12 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 .sheet{background:#fff;width:100%;max-width:580px;max-height:93vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px}
 .close{float:right;background:#edf2fa;border:0;width:36px;height:36px;border-radius:50%;font-size:17px;cursor:pointer}
 .err{color:var(--red);font-size:13px;font-weight:700;display:none;margin-top:8px}
+.idwrap{display:flex;gap:8px}.idwrap input{flex:1}.eyebtn{flex:0 0 auto;background:#edf2fa;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;font-weight:800;cursor:pointer;font-family:inherit}
+.paybox{background:#fff7e0;border:1.5px solid #f0d27a;border-radius:14px;padding:17px;margin-top:18px}
+.qrplaceholder{width:170px;height:170px;margin:12px auto;border:2px dashed #b79b3a;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-weight:800;color:#7a5c00;background:#fff}
+.upibtn{display:block;text-align:center;background:var(--navy);color:#fff;text-decoration:none;padding:13px 18px;border-radius:10px;font-weight:900}
+.confirmbox{display:none;background:#e8f7ee;border:1.5px solid #8fd0a8;border-radius:14px;padding:17px;margin-top:16px}
+.privacybox{background:#eef6ff;border:1.5px solid #b9d4f5;border-radius:12px;padding:13px;font-size:14px}
 @media(min-width:640px){.modal{align-items:center}.sheet{border-radius:20px}}
 </style>
 </head>
@@ -117,7 +123,7 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 
 <div class="hero"><div class="wrap">
 <h1 data-i18n="heroH">Need a room? Or want to rent out yours?</h1>
-<p data-i18n="heroP">Verified rooms, PGs and flats for students, families and professionals — starting from Robertsganj, Sonbhadra and Varanasi, open to every city in the world. Tenants always free, owners list free.</p>
+<p data-i18n="heroP">Verified rooms, PGs and flats for students, families and professionals — starting from Robertsganj, Sonbhadra and Varanasi, open to every city in the world. Tenants always free. Owners list with full ID verification for ₹199 (adjusted in first commission).</p>
 <div class="trustbar">
 <span class="trust">🪪 <span data-i18n="t1">Owner ID-checked</span></span>
 <span class="trust">🛡️ <span data-i18n="t2">Complaint support</span></span>
@@ -163,9 +169,9 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 <h2 data-i18n="howH">How RoomMitra works</h2>
 <p class="sub" data-i18n="howP">Simple, safe and honest — for both sides.</p>
 <div class="steps">
-<div class="step"><b class="n">1</b><h3 data-i18n="how1H">Owner lists + ID check</h3><p data-i18n="how1P">Owner fills the form with ID type and last 4 digits only, then sends the ID photo privately on WhatsApp. We check it before the room goes live with a badge.</p></div>
+<div class="step"><b class="n">1</b><h3 data-i18n="how1H">Owner lists + ID check</h3><p data-i18n="how1P">Owner fills the form with the full ID number (private, never shown publicly), pays ₹199 listing + ID verification fee, and sends payment screenshot + ID photo on WhatsApp. Listing goes live within 24 hours after payment and ID verification.</p></div>
 <div class="step"><b class="n">2</b><h3 data-i18n="how2H">Tenant enquires free</h3><p data-i18n="how2P">Tenant searches, opens a room and enquires on WhatsApp. We connect both sides and fix a visit time. Tenant pays us nothing, ever.</p></div>
-<div class="step"><b class="n">3</b><h3 data-i18n="how3H">Visit, then pay</h3><p data-i18n="how3P">See the room, meet the owner, then pay advance. Owner pays our small success fee only after the room is rented. Any problem — complaint form below.</p></div>
+<div class="step"><b class="n">3</b><h3 data-i18n="how3H">Visit, then pay</h3><p data-i18n="how3P">See the room, meet the owner, then pay advance. The ₹199 fee is adjusted in the first commission; owner pays the balance of the success fee only after the room is rented. Any problem — complaint form below.</p></div>
 </div>
 </div></section>
 
@@ -174,15 +180,15 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 <p class="sub" data-i18n="verP">Every room badge shows how much checking is done. Verification is done personally by Mahesh Kumar's team.</p>
 <div class="steps">
 <div class="step"><b class="n">1</b><h3>Owner Verified</h3><p data-i18n="ver1P">Owner name and WhatsApp number confirmed. We have spoken with the owner.</p></div>
-<div class="step"><b class="n">2</b><h3>🪪 ID Checked</h3><p data-i18n="ver2P">Owner's government ID (Aadhaar / Passport / Driving Licence) seen and matched with the owner. Only last 4 digits are noted — full ID is never stored on this site or shown publicly.</p></div>
+<div class="step"><b class="n">2</b><h3>🪪 ID Checked</h3><p data-i18n="ver2P">Owner's full government ID number (Aadhaar / Passport / Driving Licence / Voter ID) is checked privately by Mahesh Kumar. It is NEVER shown publicly or to tenants and is not stored on this website; it is used only for verification and complaint/police action if fraud happens.</p></div>
 <div class="step"><b class="n">3</b><h3>Visited ✓</h3><p data-i18n="ver3P">Our team visited the room, checked photos, water, electricity and area. Most trusted.</p></div>
 </div>
 <div class="warn" style="margin-top:18px"><b data-i18n="fraudH">⚠️ Protect yourself from fraud:</b> <span data-i18n="fraudP">Never send advance money without seeing the room. Be careful of anyone asking advance before a visit. See the room, meet the owner, then pay. Doubt? WhatsApp us:</span> <b>+91 85430 83014</b>.</div>
 </div></section>
 
 <section id="owner"><div class="wrap">
-<h2 data-i18n="ownH">🏠 List Your Room — Free, with ID Verification</h2>
-<p class="sub" data-i18n="ownP">Fill the form — your listing comes straight to our WhatsApp. We verify your ID, then publish your room with a badge. Listing is completely free, in any city or country.</p>
+<h2 data-i18n="ownH">🏠 List Your Room — ₹199, Full ID Verification</h2>
+<p class="sub" data-i18n="ownP">Fill the form with your full ID number (private — never shown to anyone), pay the ₹199 listing + ID verification fee by UPI, and send the details on WhatsApp. Your listing goes live within 24 hours after payment and ID verification. The ₹199 is adjusted in your first commission.</p>
 <form class="formbox" id="ownerForm" autocomplete="off">
 <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1"></label></div>
 <div class="fgrid">
@@ -199,17 +205,26 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 <div class="full"><label data-i18n="oFac">Facilities</label><input name="facilities" maxlength="160" placeholder="e.g. 24h water, attached bathroom, kitchen, parking, Wi-Fi"></div>
 <div class="full"><label data-i18n="oNote">About the room</label><textarea name="note" rows="3" maxlength="400" placeholder="e.g. 2nd floor, market 5 minutes, photos will be sent on WhatsApp"></textarea></div>
 </div>
-<h3 style="margin:22px 0 6px" data-i18n="idH">🪪 Owner ID Verification (required for badge)</h3>
-<p class="note" style="margin-bottom:14px" data-i18n="idP">For tenant safety, every owner must verify identity. Enter only the ID type and last 4 digits here — NEVER the full ID number. After sending this form, send a clear photo of the same ID privately in the WhatsApp chat. Your full ID is never shown on this website and never shared with tenants.</p>
+<h3 style="margin:22px 0 6px" data-i18n="idH">🪪 Owner Full ID Verification (required)</h3>
+<div class="privacybox" style="margin-bottom:14px" data-i18n="idP">🔒 Enter your FULL ID number here. It will NEVER be shown publicly or to any tenant, and this website does not store it. It goes privately only to Mahesh Kumar on WhatsApp, only for identity verification and for complaint / police action if any fraud happens. Keep your own phone safe — the ID travels inside your WhatsApp message. Wrong / fake ID = listing deleted, badge cancelled, permanent ban and complaint action.</div>
 <div class="fgrid">
-<div><label data-i18n="idType">ID type *</label><select required name="idType"><option value="">Select ID</option><option>Aadhaar Card</option><option>Passport</option><option>Driving Licence</option><option>Voter ID</option><option>Other Government ID</option></select></div>
-<div><label data-i18n="idLast4">ID last 4 digits only *</label><input required name="idLast4" maxlength="4" pattern="[0-9A-Za-z]{4}" placeholder="e.g. 1234" autocomplete="off"></div>
+<div><label data-i18n="idType">ID type *</label><select required name="idType" id="idType"><option value="">Select ID</option><option>Aadhaar Card</option><option>Passport</option><option>Driving Licence</option><option>Voter ID</option><option>Other Government ID</option></select></div>
+<div><label data-i18n="idFull">Full ID number (private) *</label><div class="idwrap"><input required name="idFull" id="idFull" type="password" maxlength="24" placeholder="Full ID number" autocomplete="off" autocapitalize="characters"><button class="eyebtn" type="button" id="idEye" aria-label="Show or hide ID number">👁 Show</button></div><p class="note" id="idHint">Aadhaar: 12 digits, e.g. 1234 5678 9012</p></div>
 <div><label data-i18n="idName">Name on ID *</label><input required name="idName" maxlength="60" placeholder="Exactly as on ID"></div>
 </div>
-<div class="checkline" style="margin-top:16px"><input required type="checkbox" id="consent"><label for="consent" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--text);font-weight:600" data-i18n="consent">I confirm this room is mine / I am authorised to rent it, my ID details are true, and I agree to RoomMitra rules. I understand wrong information or fraud means my listing will be removed, badge cancelled and I will be banned.</label></div>
-<p class="note" style="margin:14px 0" data-i18n="photoNote">📸 Photos: after sending, share 4–5 clear room photos + ID photo in the WhatsApp chat. Rooms with photos rent faster.</p>
+<div class="paybox">
+<h3 data-i18n="payH">💳 Listing + ID Verification Fee: ₹199 (one-time)</h3>
+<p class="note" style="margin:8px 0" data-i18n="payP">Pay ₹199 by UPI to list your room. Your listing goes live within 24 hours only after payment and ID verification. If your details are wrong/fake, the listing will not be published and the fee will not be refunded (to stop fraud). If the mistake is ours, you get a full refund. This ₹199 is adjusted in your first commission — so it is not an extra charge in the end. Tenant is always free.</p>
+<div class="qrplaceholder">UPI QR<br>₹199<br>8543083014@mbk<br><small>QR image yahan lagegi / QR image will be placed here</small></div>
+<p style="text-align:center;font-weight:800;margin-bottom:10px">UPI ID: 8543083014@mbk<br><span class="note">Mahesh Kumar</span></p>
+<a class="upibtn" href="upi://pay?pa=8543083014@mbk&pn=Mahesh%20Kumar&am=199&cu=INR" data-i18n="payBtn">📱 UPI App se ₹199 Pay Karein</a>
+<div style="margin-top:14px"><label data-i18n="utrL">Payment UTR / Transaction ID *</label><input required name="utr" maxlength="30" placeholder="e.g. 412345678901" autocomplete="off"><p class="note" data-i18n="utrNote">Payment ke baad UPI app me dikhne wala UTR / Transaction ID yahan likhein, aur payment screenshot WhatsApp chat me bhejein. Bina UTR listing live nahi hogi.</p></div>
+</div>
+<div class="checkline" style="margin-top:16px"><input required type="checkbox" id="consent"><label for="consent" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--text);font-weight:600" data-i18n="consent">I confirm this room is mine / I am authorised to rent it, my FULL ID number and all details are true, and I agree to RoomMitra rules. I understand my full ID stays private with Mahesh Kumar only for verification and complaint/police action. Wrong/fake ID or fraud means my listing will be deleted, badge cancelled, I will be permanently banned, my ₹199 fee will not be refunded, and complaint action can be taken using my ID record.</label></div>
+<p class="note" style="margin:14px 0" data-i18n="photoNote">📸 After sending: share 4–5 clear room photos + ID photo + ₹199 payment screenshot in the WhatsApp chat. Listing goes live within 24 hours after payment + ID verification.</p>
 <p class="err" id="ownerErr"></p>
-<button class="btn green" type="submit" data-i18n="ownBtn">Send Listing on WhatsApp →</button>
+<button class="btn green" type="submit" data-i18n="ownBtn">Pay ₹199 + Send Listing on WhatsApp →</button>
+<div class="confirmbox" id="ownerConfirm" role="status"></div>
 </form>
 </div></section>
 
@@ -217,8 +232,8 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 <h2 data-i18n="chargeH">💰 Charges — clear and simple</h2>
 <div class="steps">
 <div class="step"><h3 data-i18n="ch1H">Tenant</h3><p class="price" style="color:var(--green)">₹0 / $0</p><p data-i18n="ch1P">Completely free — search, visit and book. No hidden charges, in any country.</p></div>
-<div class="step"><h3 data-i18n="ch2H">Owner</h3><p class="price" data-i18n="ch2Price">Listing Free</p><p data-i18n="ch2P">One small success fee only when the room is rented: 25% of first month's rent or ₹499, whichever is less. Room not rented = pay nothing.</p></div>
-<div class="step"><h3 data-i18n="ch3H">Verified Visit</h3><p class="price">₹199 <small style="font-size:13px;color:var(--muted)" data-i18n="optional">(optional)</small></p><p data-i18n="ch3P">Our team visits, takes photos and gives the "Visited ✓" badge. Verified rooms rent faster.</p></div>
+<div class="step"><h3 data-i18n="ch2H">Owner</h3><p class="price" data-i18n="ch2Price">₹199 Listing + ID Verification</p><p data-i18n="ch2P">One-time ₹199 to list with full ID verification (adjusted in your first commission). When the room is rented: success fee 25% of first month's rent or ₹499, whichever is less, minus the ₹199 already paid. Listing goes live within 24 hours after payment + ID check.</p></div>
+<div class="step"><h3 data-i18n="ch3H">Verified Visit</h3><p class="price">₹199 <small style="font-size:13px;color:var(--muted)" data-i18n="optional">(optional)</small></p><p data-i18n="ch3P">Optional extra: our team visits, takes photos and gives the "Visited ✓" badge. Verified rooms rent faster.</p></div>
 </div>
 </div></section>
 
@@ -254,7 +269,7 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 <div class="rules">
 <div class="step"><h3 data-i18n="rOwnH">Owner rules</h3><ul>
 <li data-i18n="rO1">Sirf apna / authorised room daalein, sahi rent aur photos dein.</li>
-<li data-i18n="rO2">ID verification zaroori hai — jhoothi ID par turant ban.</li>
+<li data-i18n="rO2">Pura ID number + ₹199 fee ke saath ID verification zaroori hai — ID public/tenant ko kabhi nahi dikhta; jhoothi ID par listing delete, ban aur complaint action.</li>
 <li data-i18n="rO3">Room dikhaye bina advance na maangein.</li>
 <li data-i18n="rO4">Room rent ho jaye to humein batayein aur success fee dein.</li>
 <li data-i18n="rO5">Tenant ke saath badtameezi / fraud = listing delete + ban + complaint record.</li>
@@ -271,11 +286,11 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 <section><div class="wrap">
 <h2 data-i18n="faqH">Frequently asked questions</h2>
 <details><summary data-i18n="q1">How do I book a room?</summary><p data-i18n="a1">Open a room and tap Enquire, or WhatsApp us directly. We talk to the owner and fix your visit. Pay advance only after seeing the room.</p></details>
-<details><summary data-i18n="q2">Why does the owner give ID?</summary><p data-i18n="a2">So tenants are safe and fraud owners cannot hide. Only last 4 digits are entered here; the ID photo is checked privately on WhatsApp and never shown publicly.</p></details>
+<details><summary data-i18n="q2">Why does the owner give ID?</summary><p data-i18n="a2">So tenants are safe and fraud owners cannot hide, and action can be taken if something goes wrong — last 4 digits alone are not enough for that. The owner enters the full ID number privately; it is never shown publicly or to tenants, this site does not store it, and it stays only with Mahesh Kumar for verification and complaint/police action.</p></details>
 <details><summary data-i18n="q3">Which cities / countries can list?</summary><p data-i18n="a3">Any city, any country. We started from Robertsganj, Sonbhadra and Varanasi and are expanding worldwide, city by city.</p></details>
-<details><summary data-i18n="q4">What does the owner pay, and when?</summary><p data-i18n="a4">Listing is free. Only when the room is rented: 25% of first month's rent or ₹499, whichever is less. No rent, no fee.</p></details>
+<details><summary data-i18n="q4">What does the owner pay, and when?</summary><p data-i18n="a4">₹199 one-time listing + full ID verification fee by UPI (UTR required). Listing goes live within 24 hours after payment + ID verification. Wrong/fake details = no listing and no fee refund; our mistake = full refund. The ₹199 is adjusted in the first commission: when rented, success fee is 25% of first month's rent or ₹499, whichever is less, minus ₹199 already paid. Tenant always free.</p></details>
 <details><summary data-i18n="q5">Owner did something wrong. What now?</summary><p data-i18n="a5">File the complaint form above. You get a Complaint ID, we investigate within 24 hours, and proven fraud means listing removal, badge cancellation, ban, and help to recover your money.</p></details>
-<details><summary data-i18n="q6">Is my data safe on this site?</summary><p data-i18n="a6">This website stores nothing. Forms open WhatsApp with your message pre-filled — you press send yourself. No passwords, no card details, no full ID numbers are ever asked here.</p></details>
+<details><summary data-i18n="q6">Is my data safe on this site?</summary><p data-i18n="a6">This website stores nothing — there is no database. Forms open your own WhatsApp with the message pre-filled and you press send yourself. The owner's full ID number goes only inside that private WhatsApp message to Mahesh Kumar; it is never published or given to tenants. Keep your phone safe, because the sent message stays in your WhatsApp chat. No passwords or card details are ever asked.</p></details>
 </div></section>
 
 <footer><div class="wrap">
@@ -286,9 +301,9 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 <p>WhatsApp: <a href="https://wa.me/918543083014" target="_blank" rel="noopener noreferrer">+91 85430 83014</a></p>
 <p><a href="#owner" data-i18n="footList">List your room</a> · <a href="#complaint" data-i18n="footComp">File a complaint</a></p></div>
 <div><p><b style="color:#fff">Privacy</b></p>
-<p data-i18n="footPriv">This site stores no personal data. Forms go through your own WhatsApp. Owner full ID is never published; only last 4 digits are noted for verification matching.</p></div>
+<p data-i18n="footPriv">This site stores no personal data and has no database. Forms go through your own WhatsApp. Owner full ID number is sent privately only to Mahesh Kumar for verification and complaint/police action; it is never published or shared with tenants.</p></div>
 <div><p><b style="color:#fff">Terms</b></p>
-<p data-i18n="footTerms">RoomMitra connects owners and tenants and verifies identity in good faith. Rent agreement and payments are between owner and tenant. Fraud leads to removal and ban. Sample listings are demos only.</p></div>
+<p data-i18n="footTerms">RoomMitra connects owners and tenants and verifies identity in good faith. Owner listing + ID verification fee is ₹199 (adjusted in first commission); wrong/fake details mean no listing and no fee refund, our mistake means full refund. Rent agreement and rent payments are between owner and tenant. Fraud leads to removal, ban and complaint action using the ID record. Sample listings are demos only.</p></div>
 </div>
 <p style="font-size:12px;opacity:.8">© 2026 Mahesh Kumar — RoomMitra. All rights reserved. Brand name, design and content are protected; copying for commercial use is not permitted.</p>
 </div></footer>
@@ -305,7 +320,7 @@ var LANG=(new URLSearchParams(location.search).get("lang")==="hi")?"hi":"en";
 var HI={
 tagline:"Verified room rent par — pure duniya me",listRoom:"+ Room Daalein",
 heroH:"Room chahiye? Ya apna room rent par dena hai?",
-heroP:"Students, family aur professionals ke liye verified rooms, PG aur flats — Robertsganj, Sonbhadra, Varanasi se shuru, pure duniya ke har shahar ke liye khula. Tenant hamesha free, owner listing free.",
+heroP:"Students, family aur professionals ke liye verified rooms, PG aur flats — Robertsganj, Sonbhadra, Varanasi se shuru, pure duniya ke har shahar ke liye khula. Tenant hamesha free. Owner listing ₹199 full ID verification ke saath, pehle commission me adjust.",
 t1:"Owner ID-checked",t2:"Complaint support",t3:"Tenant: ₹0 free",t4:"Naya platform — shahar dar shahar badh raha hai",
 fCity:"City / Country",fBudget:"Zyada se zyada budget / mahina",fCurrency:"Currency",fType:"Room type",fFor:"Kiske liye",all:"Sab",all2:"Sab ke liye",searchBtn:"🔍 Room Khojein",
 fxNote:"Aapki currency me dikhai keemat andaz se hai. Asli rent owner ke saath local currency me fix hoga.",
@@ -314,26 +329,26 @@ availP:"Neeche sample listings hain taaki samajh aaye room page kaisa dikhta hai
 sortL:"Sort karein",sortNew:"Naye pehle",sortLow:"Rent: kam se zyada",sortHigh:"Rent: zyada se kam",verL:"Sirf verified",allRooms:"Sab rooms",onlyVer:"Sirf Verified ✓",
 noRes:"Is shahar me abhi room nahi mila.",noRes2:"WhatsApp par batayein",noRes3:" — hum aapke liye dhundhenge.",
 howH:"RoomMitra kaise kaam karta hai",howP:"Simple, safe aur imaandaar — dono side ke liye.",
-how1H:"Owner listing + ID check",how1P:"Owner form me ID type aur sirf last 4 digit deta hai, phir ID photo private WhatsApp par bhejta hai. Check ke baad hi room badge ke saath live hota hai.",
+how1H:"Owner listing + ID check",how1P:"Owner form me pura ID number deta hai (private, public kabhi nahi dikhta), ₹199 listing + ID verification fee UPI se deta hai, phir payment screenshot + ID photo WhatsApp par bhejta hai. Payment aur ID check ke baad 24 ghante me listing live hoti hai.",
 how2H:"Tenant free enquiry",how2P:"Tenant room khojkar WhatsApp par enquiry karta hai. Hum dono ko jodkar visit ka time fix karte hain. Tenant se kabhi paisa nahi.",
-how3H:"Pehle dekho, phir paisa",how3P:"Room dekho, owner se milo, phir advance do. Owner success fee tabhi deta hai jab room rent ho jaye. Problem ho to neeche complaint form hai.",
+how3H:"Pehle dekho, phir paisa",how3P:"Room dekho, owner se milo, phir advance do. ₹199 fee pehle commission me adjust ho jati hai; baaki success fee room rent hone par hi. Problem ho to neeche complaint form hai.",
 verH:"Verification badges ✓",verP:"Har badge batata hai kitni jaanch ho chuki hai. Verification Mahesh Kumar ki team khud karti hai.",
 ver1P:"Owner ka naam aur WhatsApp number confirm. Owner se baat ho chuki hai.",
-ver2P:"Owner ki sarkari ID (Aadhaar / Passport / Driving Licence) dekh kar milayi gayi hai. Sirf last 4 digit note hote hain — poora ID is site par store nahi hota, public bhi nahi dikhta.",
+ver2P:"Owner ka pura sarkari ID number (Aadhaar / Passport / Driving Licence / Voter ID) Mahesh Kumar private me check karte hain. Pura ID public ya tenant ko KABHI nahi dikhta, is website par store nahi hota — sirf verification aur galat hone par complaint/police action ke liye rakha jata hai.",
 ver3P:"Humari team room par jaakar photos, paani-bijli aur area check kar chuki hai. Sabse bharosemand.",
 fraudH:"⚠️ Fraud se bachein:",fraudP:"Room dekhe bina advance kabhi na bhejein. Visit se pehle advance maangne wale se savdhaan rahein. Room dekho, owner se milo, phir paisa do. Shaq ho to WhatsApp karein:",
-ownH:"🏠 Apna Room Daalein — Free, ID Verification ke saath",
-ownP:"Form bharein — listing seedha humare WhatsApp par aayegi. ID verify karke room badge ke saath live karenge. Listing bilkul free, kisi bhi shahar ya desh se.",
+ownH:"🏠 Apna Room Daalein — ₹199, Full ID Verification",
+ownP:"Form me pura ID number bharein (private — kisi ko nahi dikhega), ₹199 listing + ID verification fee UPI se dein, details WhatsApp par bhejein. Payment aur ID verification ke baad 24 ghante me listing live hogi. ₹199 pehle commission me adjust ho jayega.",
 oName:"Aapka poora naam *",oPhone:"WhatsApp number (country code ke saath) *",oCountry:"Desh *",oCity:"Shahar *",oArea:"Area / Mohalla *",oRent:"Mahina rent *",oCurrency:"Rent currency",oDeposit:"Deposit / Advance",oType:"Room type",oFor:"Kiske liye",oFac:"Suvidhayein",oNote:"Room ke baare me",
-idH:"🪪 Owner ID Verification (badge ke liye zaroori)",
-idP:"Tenant ki suraksha ke liye har owner ki pehchan verify hoti hai. Yahan sirf ID type aur last 4 digit likhein — POORA ID number kabhi nahi. Form bhejne ke baad usi ID ki saaf photo private WhatsApp chat me bhejein. Aapka poora ID website par kabhi nahi dikhega, tenant ko bhi nahi diya jayega.",
-idType:"ID type *",idLast4:"ID ke last 4 digit sirf *",idName:"ID par likha naam *",
-consent:"Main confirm karta hun ye room mera hai / mujhe rent par dene ka adhikar hai, meri ID jaankari sahi hai, aur main RoomMitra rules se sahmat hun. Galat jaankari ya fraud par meri listing hate gi, badge cancel hoga aur main ban ho jaunga.",
-photoNote:"📸 Photos: form bhejne ke baad WhatsApp chat me room ki 4–5 saaf photos + ID photo bhejein. Photo wale room jaldi rent hote hain.",
-ownBtn:"WhatsApp par Listing Bhejein →",
+idH:"🪪 Owner Full ID Verification (zaroori hai)",
+idP:"🔒 Yahan apna POORA ID number likhein. Ye public ya tenant ko KABHI nahi dikhega, aur ye website use store nahi karti. Ye sirf Mahesh Kumar ke paas private WhatsApp par jata hai — sirf pehchan verify karne aur galat/fraud hone par complaint/police action ke liye. Apna phone safe rakhein, ID aapke WhatsApp message ke andar jayega. Galat/jhoothi ID = listing delete, badge cancel, permanent ban aur complaint action.",
+idType:"ID type *",idFull:"Pura ID number (private) *",idName:"ID par likha naam *",payH:"💳 Listing + ID Verification Fee: ₹199 (ek baar)",payP:"Room list karne ke liye UPI se ₹199 dein. Payment aur ID verification ke baad hi 24 ghante me listing live hogi. Details galat/jhoothi nikli to listing nahi lagegi aur fee wapas nahi milegi (fraud rokne ke liye). Galti humari ho to pura refund milega. Ye ₹199 pehle commission me adjust ho jayega — matlab aakhir me extra charge nahi hai. Tenant hamesha free hai.",qrText:"UPI QR yahan lagega ₹199 8543083014@mbk",payBtn:"📱 UPI App se ₹199 Pay Karein",utrL:"Payment UTR / Transaction ID *",utrNote:"Payment ke baad UPI app me dikhne wala UTR / Transaction ID yahan likhein, aur payment screenshot WhatsApp chat me bhejein. Bina UTR listing live nahi hogi.",
+consent:"Main confirm karta hun ye room mera hai / mujhe rent par dene ka adhikar hai, mera POORA ID number aur saari jaankari sahi hai, aur main RoomMitra rules se sahmat hun. Main samajhta hun mera pura ID sirf Mahesh Kumar ke paas private rahega, verification aur complaint/police action ke liye. Galat/jhoothi ID ya fraud par meri listing delete hogi, badge cancel hoga, main permanent ban hounga, ₹199 fee wapas nahi milegi, aur ID record se complaint action ho sakega.",
+photoNote:"📸 Form bhejne ke baad WhatsApp chat me room ki 4–5 saaf photos + ID photo + ₹199 payment screenshot bhejein. Payment aur ID verification ke baad 24 ghante me listing live hogi.",
+ownBtn:"₹199 Pay karke WhatsApp par Listing Bhejein →",
 chargeH:"💰 Charges — saaf aur simple",ch1H:"Tenant",ch1P:"Bilkul free — khojna, dekhna, book karna. Koi chhupa charge nahi, kisi bhi desh me.",
-ch2H:"Owner",ch2Price:"Listing Free",ch2P:"Room rent ho jaye tabhi ek chhota success fee: pehle mahine rent ka 25% ya ₹499, jo kam ho. Room na chadhe to kuch nahi.",
-ch3H:"Verified Visit",optional:"(optional)",ch3P:"Team room par aakar photos aur jaanch karke \"Visited ✓\" badge degi. Verified room jaldi rent hota hai.",
+ch2H:"Owner",ch2Price:"₹199 Listing + ID Verification",ch2P:"Ek baar ₹199 listing + pura ID verification ke liye (pehle commission me adjust). Room rent ho jaye to success fee: pehle mahine rent ka 25% ya ₹499, jo kam ho, usme se ₹199 pehle diya hua kam ho jayega. Payment + ID check ke baad 24 ghante me listing live.",
+ch3H:"Verified Visit",optional:"(optional, alag se)",ch3P:"Optional extra: team room par aakar photos aur jaanch karke \"Visited ✓\" badge degi. Verified room jaldi rent hota hai.",
 compH:"🛡️ Complaint karein",compP:"Owner ne galat kiya, paisa fas gaya, ya room jaisa bataya tha waisa nahi nikla? Yahan complaint karein. Aapko ek Complaint ID milegi.",
 comp1H:"Complaint ID milegi",comp1P:"Form bhejte hi RM-C number ke saath complaint humare WhatsApp par aayegi. Screenshot / saboot chat me bhejein.",
 comp2H:"24 ghante me jaanch",comp2P:"Hum dono side se baat karke sach check karenge — owner ka ID record humare paas hota hai.",
@@ -343,15 +358,15 @@ compBtn:"Complaint Bhejein →",compNote:"Note: RoomMitra jaanch aur madad kareg
 rulesH:"📜 Rules — dono side ke liye",rOwnH:"Owner rules",rTenH:"Tenant rules",
 faqH:"Aksar puche jaane wale sawaal",
 q1:"Room book kaise karun?",a1:"Room kholkar Enquiry dabayein ya seedha WhatsApp karein. Hum owner se baat karke visit fix karenge. Advance room dekhne ke baad hi dein.",
-q2:"Owner ID kyo deta hai?",a2:"Taaki tenant safe rahe aur fraud owner chhup na paye. Yahan sirf last 4 digit aate hain; ID photo private WhatsApp par check hoti hai, public kabhi nahi dikhti.",
+q2:"Owner ID kyo deta hai?",a2:"Taaki tenant safe rahe, fraud owner chhup na paye, aur galat hone par action ho sake — sirf 4 number se action nahi hota. Owner pura ID number private me deta hai; ye public ya tenant ko kabhi nahi dikhta, site store nahi karti, sirf Mahesh Kumar ke paas verification aur complaint/police action ke liye rehta hai.",
 q3:"Kaun se shahar / desh listing kar sakte hain?",a3:"Koi bhi shahar, koi bhi desh. Shuruaat Robertsganj, Sonbhadra, Varanasi se hai aur pure duniya me badh rahe hain.",
-q4:"Owner ko kab kitna dena hai?",a4:"Listing free. Room rent ho jaye tabhi: pehle mahine rent ka 25% ya ₹499, jo kam ho. Rent nahi, fee nahi.",
+q4:"Owner ko kab kitna dena hai?",a4:"Ek baar ₹199 listing + full ID verification fee UPI se (UTR zaroori). Payment + ID verification ke baad 24 ghante me listing live. Galat/jhoothi details = listing nahi, fee wapas nahi; humari galti = pura refund. ₹199 pehle commission me adjust: room rent hone par success fee pehle mahine rent ka 25% ya ₹499, jo kam ho, minus ₹199 pehle diya hua. Tenant hamesha free.",
 q5:"Owner ne galat kiya, ab kya?",a5:"Upar complaint form bharein. Complaint ID milegi, 24 ghante me jaanch hogi, fraud sabit hua to listing delete, badge cancel, ban, aur paisa wapas dilane me madad.",
-q6:"Mera data is site par safe hai?",a6:"Ye website kuch store nahi karti. Form aapke WhatsApp me message taiyaar karke kholta hai — bhejna aapke haath me hai. Password, card detail ya poora ID number yahan kabhi nahi maanga jata.",
+q6:"Mera data is site par safe hai?",a6:"Ye website kuch store nahi karti, koi database nahi hai. Form aapke apne WhatsApp me message taiyaar karke kholta hai — bhejna aapke haath me hai. Owner ka pura ID number sirf usi private WhatsApp message me Mahesh Kumar ko jata hai; public ya tenant ko kabhi nahi diya jata. Apna phone safe rakhein kyunki bheja hua message aapke WhatsApp chat me rehta hai. Password ya card detail kabhi nahi maanga jata.",
 foot1:"Verified rooms rent ke liye, pure duniya me. Mahesh Kumar, Robertsganj, Sonbhadra (UP), India.",
 footContact:"Sampark",footList:"Apna room daalein",footComp:"Complaint karein",
-footPriv:"Ye site koi personal data store nahi karti. Form aapke apne WhatsApp se jaata hai. Owner ka poora ID kabhi publish nahi hota; sirf last 4 digit verification ke liye note hote hain.",
-footTerms:"RoomMitra owner aur tenant ko jodta hai aur imaandaari se pehchan verify karta hai. Rent agreement aur paisa owner-tenant ke beech hota hai. Fraud par listing delete aur ban. Sample listings sirf demo hain."
+footPriv:"Ye site koi personal data store nahi karti, koi database nahi hai. Form aapke apne WhatsApp se jaata hai. Owner ka pura ID number sirf Mahesh Kumar ko private jata hai verification aur complaint/police action ke liye; kabhi publish nahi hota, tenant ko nahi diya jata.",
+footTerms:"RoomMitra owner aur tenant ko jodta hai aur imaandaari se pehchan verify karta hai. Owner listing + ID verification fee ₹199 hai (pehle commission me adjust); galat/jhoothi details par listing nahi aur fee wapas nahi, humari galti par pura refund. Rent agreement aur rent ka paisa owner-tenant ke beech hota hai. Fraud par listing delete, ban aur ID record se complaint action. Sample listings sirf demo hain."
 };
 /* SAMPLE listings — demo only. Real listings isi format me judengi. Rent INR base. */
 var LISTINGS=[
@@ -374,6 +389,7 @@ function applyLang(){
     if(!el.dataset.en)el.dataset.en=el.textContent;
     el.textContent=(LANG==="hi"&&HI[k])?HI[k]:el.dataset.en;
   });
+  var _ih=document.getElementById("idHint");if(_ih&&typeof idHintText==="function")_ih.textContent=idHintText();
   document.getElementById("langEn").classList.toggle("active",LANG==="en");
   document.getElementById("langHi").classList.toggle("active",LANG==="hi");
   render();
@@ -454,29 +470,75 @@ document.getElementById("searchForm").addEventListener("submit",function(e){
 document.getElementById("qCurrency").addEventListener("change",function(){state.currency=this.value;render()});
 document.getElementById("sort").addEventListener("change",function(){state.sort=this.value;render()});
 document.getElementById("onlyVerified").addEventListener("change",function(){state.verified=this.value;render()});
+var idTypeEl=document.getElementById("idType"),idFullEl=document.getElementById("idFull"),idHintEl=document.getElementById("idHint");
+function idHintText(){
+  var t=idTypeEl.value;
+  if(t==="Aadhaar Card")return LANG==="hi"?"Aadhaar: 12 digit, jaise 1234 5678 9012":"Aadhaar: 12 digits, e.g. 1234 5678 9012";
+  if(t==="Passport")return LANG==="hi"?"Passport: 1 akshar + 7 digit, jaise A1234567":"Passport: 1 letter + 7 digits, e.g. A1234567";
+  if(t==="Driving Licence")return LANG==="hi"?"Driving Licence: 15-16 akshar/digit, jaise UP6520110012345":"Driving Licence: 15-16 letters/digits, e.g. UP6520110012345";
+  if(t==="Voter ID")return LANG==="hi"?"Voter ID: 10 akshar/digit, jaise ABC1234567":"Voter ID: 10 letters/digits, e.g. ABC1234567";
+  return LANG==="hi"?"Pura ID number likhein. Ye kisi ko nahi dikhega.":"Enter the full ID number. It will not be shown to anyone.";
+}
+function formatId(){
+  var t=idTypeEl.value,v=idFullEl.value.toUpperCase();
+  if(t==="Aadhaar Card"){v=v.replace(/[^0-9]/g,"").slice(0,12);v=v.replace(/(\d{4})(?=\d)/g,"$1 ")}
+  else{v=v.replace(/[^0-9A-Za-z]/g,"").slice(0,16)}
+  idFullEl.value=v;
+}
+if(idTypeEl&&idFullEl){
+  idTypeEl.addEventListener("change",function(){idHintEl.textContent=idHintText();formatId()});
+  idFullEl.addEventListener("input",formatId);
+  document.getElementById("idEye").addEventListener("click",function(){
+    var show=idFullEl.type==="password";
+    idFullEl.type=show?"text":"password";
+    this.textContent=show?"🙈 Hide":"👁 Show";
+  });
+}
+function validFullId(type,raw){
+  var v=String(raw||"").toUpperCase().replace(/[\s-]/g,"");
+  if(type==="Aadhaar Card"){if(!/^[2-9][0-9]{11}$/.test(v))return false;var d=[[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],[5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],[9,8,7,6,5,4,3,2,1,0]],pm=[[0,1,2,3,4,5,6,7,8,9],[1,5,7,6,2,8,3,0,9,4],[5,8,0,3,7,9,6,1,4,2],[8,9,1,6,0,4,3,5,2,7],[9,4,5,3,1,2,6,8,7,0],[4,2,8,6,5,7,3,9,0,1],[2,7,9,3,8,0,6,4,1,5],[7,0,4,6,9,1,3,2,5,8]],c=0,a=v.split("").reverse();for(var i=0;i<a.length;i++)c=d[c][pm[i%8][+a[i]]];return c===0}
+  if(type==="Passport")return /^[A-Z][0-9]{7}$/.test(v);
+  if(type==="Driving Licence")return /^[A-Z]{2}[0-9]{2}[0-9A-Z]{11,12}$/.test(v);
+  if(type==="Voter ID")return /^[A-Z]{3}[0-9]{7}$/.test(v);
+  return /^[0-9A-Z]{6,20}$/.test(v);
+}
 document.getElementById("ownerForm").addEventListener("submit",function(e){
   e.preventDefault();
   var f=new FormData(e.target),err=document.getElementById("ownerErr");
-  function fail(m){err.textContent=m;err.style.display="block"}
+  function fail(m){err.textContent=m;err.style.display="block";err.scrollIntoView({behavior:"smooth",block:"center"})}
   err.style.display="none";
   if(f.get("website"))return;
   if(!validPhone(f.get("phone")))return fail(LANG==="hi"?"Sahi WhatsApp number likhein, country code ke saath (jaise +91...).":"Enter a valid WhatsApp number with country code (e.g. +91...).");
   var rent=parseInt(f.get("rent"),10);
   if(!(rent>0))return fail(LANG==="hi"?"Rent sirf number me likhein.":"Rent must be a number.");
-  if(!/^[0-9A-Za-z]{4}$/.test(String(f.get("idLast4")||"")))return fail(LANG==="hi"?"ID ke sirf last 4 digit likhein — poora ID number kabhi nahi.":"Enter only the last 4 digits of your ID — never the full ID number.");
+  var idType=String(f.get("idType")||""),idFull=String(f.get("idFull")||"").toUpperCase().replace(/[\s-]/g,"");
+  if(!validFullId(idType,idFull))return fail(LANG==="hi"?"Pura sahi ID number likhein. Aadhaar 12 digit, Passport 1 akshar + 7 digit, Driving Licence 15-16 akshar/digit, Voter ID 3 akshar + 7 digit.":"Enter the correct full ID number. Aadhaar 12 digits, Passport 1 letter + 7 digits, Driving Licence 15-16 letters/digits, Voter ID 3 letters + 7 digits.");
+  var utr=String(f.get("utr")||"").trim().toUpperCase();
+  if(!/^[0-9A-Z]{8,30}$/.test(utr))return fail(LANG==="hi"?"₹199 payment ka sahi UTR / Transaction ID likhein. Pehle UPI se pay karein, phir UTR yahan daalein.":"Enter the correct UTR / Transaction ID of your ₹199 payment. Pay by UPI first, then enter the UTR here.");
   if(!document.getElementById("consent").checked)return fail(LANG==="hi"?"Pehle consent wala box tick karein.":"Please tick the consent box first.");
-  var lines=["Namaste RoomMitra, main apna room rent par daalna chahta hun:",
+  var lid="RM-L-"+Math.floor(1000+Math.random()*9000);
+  var masked="•••• •••• "+idFull.slice(-4);
+  var lines=["🏠 RoomMitra NEW LISTING — ID: "+lid,
   "Naam: "+f.get("name"),"WhatsApp: "+f.get("phone"),
   "Desh: "+f.get("country")+", Shahar: "+f.get("city")+", Area: "+f.get("area"),
   "Rent: "+f.get("currency")+" "+rent+"/mahina, Deposit: "+(f.get("deposit")||"-"),
   "Type: "+f.get("type")+", Kiske liye: "+f.get("forWhom"),
   "Suvidhayein: "+(f.get("facilities")||"-"),
   "Note: "+(f.get("note")||"-"),
-  "— ID Verification —",
-  "ID Type: "+f.get("idType"),"ID Last 4 Digit: "+f.get("idLast4"),"ID par Naam: "+f.get("idName"),
-  "Consent: Haan, main rules se sahmat hun.",
-  "Ab main isi chat me room ki photos + ID ki photo bhej raha hun."];
+  "— 🔒 PRIVATE ID VERIFICATION (kisi ko forward na karein) —",
+  "ID Type: "+idType,"PURA ID NUMBER: "+idFull,"ID par Naam: "+f.get("idName"),
+  "— 💳 PAYMENT ₹199 —",
+  "UPI: 8543083014@mbk","UTR / Transaction ID: "+utr,
+  "Consent: Haan, meri jaankari sahi hai aur main rules se sahmat hun. Galat ID/fraud par listing delete, ban aur complaint action manzoor hai.",
+  "Ab main isi chat me room ki photos + ID photo + payment screenshot bhej raha hun. Kripya payment + ID verify karke 24 ghante me listing live karein. Meri Listing ID: "+lid];
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
+  var box=document.getElementById("ownerConfirm");
+  box.innerHTML="<b>"+esc(LANG==="hi"?"✅ Listing bhej di gayi — Listing ID: ":"✅ Listing sent — Listing ID: ")+esc(lid)+"</b><br>"+
+    esc(LANG==="hi"?"Aapka ID (masked): ":"Your ID (masked): ")+"<b>"+esc(masked)+"</b> — "+esc(LANG==="hi"?"pura ID sirf Mahesh Kumar ke paas private gaya hai, public/tenant ko kabhi nahi dikhega.":"full ID went privately only to Mahesh Kumar; it will never be shown publicly or to tenants.")+"<br>"+
+    esc(LANG==="hi"?"Agla step: WhatsApp chat me room photos + ID photo + ₹199 payment screenshot bhejein. Payment + ID verify hone ke baad 24 ghante me listing live hogi. ₹199 pehle commission me adjust hoga.":"Next step: send room photos + ID photo + ₹199 payment screenshot in the WhatsApp chat. Listing goes live within 24 hours after payment + ID verification. ₹199 will be adjusted in your first commission.");
+  box.style.display="block";
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+  idFullEl.value="";idFullEl.type="password";document.getElementById("idEye").textContent="👁 Show";
 });
 document.getElementById("complaintForm").addEventListener("submit",function(e){
   e.preventDefault();
