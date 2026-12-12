@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoomMitra — Room Rent par Lein ya Dein | Robertsganj, Sonbhadra, Varanasi</title>
+<meta name="description" content="RoomMitra: apna room rent par dein ya verified room rent par lein. Students, family, bachelor ke liye rooms. Owner verification, safe booking, tenant ke liye bilkul free.">
+<meta property="og:title" content="RoomMitra — Room Rent par Lein ya Dein">
+<meta property="og:description" content="Verified rooms rent ke liye. Owner apna room free me daalein, tenant free me book karein.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"RoomMitra","description":"Room rent marketplace — verified rooms for students, families and bachelors in India.","inLanguage":["hi","en"]}
+</script>
+<style>
+:root{--navy:#0f2040;--gold:#f5b301;--green:#128c4a;--bg:#f6f7fb;--card:#fff;--text:#1b2432;--muted:#5b6b82;--line:#e3e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:inherit}
+header{background:var(--navy);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:20}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.logo{font-size:22px;font-weight:800}.logo span{color:var(--gold)}
+.tag{font-size:12px;opacity:.85}
+.hero{background:linear-gradient(135deg,var(--navy),#1d3a6e);color:#fff;padding:36px 0 28px}
+.hero h1{font-size:clamp(24px,5vw,38px);line-height:1.2}
+.hero p{margin:10px 0 18px;opacity:.92;max-width:640px}
+.search{background:#fff;border-radius:14px;padding:14px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));box-shadow:0 8px 24px rgba(0,0,0,.18)}
+label{font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;color:var(--text)}
+.btn{background:var(--gold);color:#201600;border:0;padding:12px 18px;border-radius:9px;font-weight:800;font-size:15px;cursor:pointer;width:100%}
+.btn.green{background:var(--green);color:#fff}
+.btn.navy{background:var(--navy);color:#fff}
+section{padding:30px 0}
+h2{font-size:clamp(20px,4vw,27px);margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.photo{height:150px;display:flex;align-items:center;justify-content:center;font-size:52px;color:#fff;position:relative}
+.sample{position:absolute;top:8px;left:8px;background:#000a;color:#fff;font-size:11px;padding:3px 8px;border-radius:99px}
+.badge{position:absolute;top:8px;right:8px;background:var(--green);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px}
+.card .body{padding:14px}
+.rent{font-size:20px;font-weight:800}.rent small{font-size:12px;color:var(--muted);font-weight:500}
+.meta{color:var(--muted);font-size:13px;margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:#eef2f9;font-size:12px;padding:3px 9px;border-radius:99px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
+.toolbar>div{min-width:150px;flex:1}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.step b.n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--gold);align-items:center;justify-content:center;margin-bottom:8px}
+.formbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.fgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.full{grid-column:1/-1}
+.adslot{border:2px dashed #c9d3e4;border-radius:12px;padding:22px;text-align:center;color:var(--muted);font-size:13px;background:#fff}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+.warn{background:#fff7e0;border:1px solid #f0d27a;border-radius:12px;padding:16px}
+footer{background:var(--navy);color:#cdd8ea;padding:26px 0;font-size:14px}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px}
+.close{float:right;background:#eef2f9;border:0;width:34px;height:34px;border-radius:50%;font-size:17px;cursor:pointer}
+@media(min-width:640px){.modal{align-items:center}.sheet{border-radius:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+<div><div class="logo">Room<span>Mitra</span></div><div class="tag">Room rent par lein ya dein — verified aur safe</div></div>
+<a href="#owner" style="background:var(--gold);color:#201600;padding:9px 14px;border-radius:9px;font-weight:800;text-decoration:none;font-size:14px">+ Room Daalein</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<h1>Room chahiye? Ya apna room rent par dena hai?</h1>
+<p>Students, family aur bachelor ke liye verified rooms — Robertsganj, Sonbhadra, Varanasi aur pure India me. Tenant ke liye bilkul <b>free</b>, owner ke liye listing bhi <b>free</b>.</p>
+<form class="search" id="searchForm">
+<div><label>City / Shahar</label><input id="qCity" placeholder="Jaise: Robertsganj"></div>
+<div><label>Budget (mahina)</label><select id="qBudget"><option value="">Koi bhi</option><option value="3000">₹3,000 tak</option><option value="5000">₹5,000 tak</option><option value="8000">₹8,000 tak</option><option value="12000">₹12,000 tak</option></select></div>
+<div><label>Room type</label><select id="qType"><option value="">Sab</option><option>Single Room</option><option>1BHK</option><option>2BHK</option><option>PG / Hostel</option><option>Shop / Godown</option></select></div>
+<div><label>Kiske liye</label><select id="qFor"><option value="">Sab</option><option>Student</option><option>Family</option><option>Bachelor</option><option>Girls</option></select></div>
+<div style="align-self:end"><button class="btn" type="submit">🔍 Room Khojein</button></div>
+</form>
+</div></div>
+
+<section><div class="wrap">
+<h2>Available Rooms</h2>
+<p class="sub">Neeche sample listings hain taaki aapko samajh aaye room kaisa dikhega. Asli rooms jald aa rahe hain — apna room daalein ya WhatsApp par apni zaroorat batayein, hum dhundh kar denge.</p>
+<div class="toolbar">
+<div><label>Sort karein</label><select id="sort"><option value="new">Naye pehle</option><option value="low">Rent: kam se zyada</option><option value="high">Rent: zyada se kam</option></select></div>
+<div><label>Sirf verified</label><select id="onlyVerified"><option value="">Sab rooms</option><option value="1">Sirf Verified ✓</option></select></div>
+</div>
+<div class="grid" id="listings"></div>
+<p id="noResult" style="display:none;color:var(--muted);margin-top:12px">Is search me koi room nahi mila. <a href="https://wa.me/918543083014?text=Namaste%2C%20mujhe%20room%20chahiye" target="_blank" rel="noopener"><b>WhatsApp par batayein</b></a>, hum dhundh kar denge.</p>
+</div></section>
+
+<div class="wrap"><!-- ADSTERRA SLOT 1: yahan is site ka apna Native Banner code lagega (dusri site ka code kabhi nahi) -->
+<div class="adslot">Advertisement</div></div>
+
+<section><div class="wrap">
+<h2>Verification kaise hota hai? ✓</h2>
+<p class="sub">Har room par badge batata hai kitni jaanch ho chuki hai. Verification humari team (Mahesh Kumar) khud karti hai.</p>
+<div class="steps">
+<div class="step"><b class="n">1</b><h3>Owner Verified</h3><p>Owner ka naam aur WhatsApp number confirm kiya gaya hai. Owner se baat ho chuki hai.</p></div>
+<div class="step"><b class="n">2</b><h3>ID Checked</h3><p>Owner ki pehchan (Aadhaar / voter ID) dekh kar confirm ki gayi hai ki room unhi ka hai.</p></div>
+<div class="step"><b class="n">3</b><h3>Visited ✓</h3><p>Humari team room par jaakar photos, paani-bijli aur area khud check kar chuki hai. Sabse bharosemand.</p></div>
+</div>
+<div class="warn" style="margin-top:16px"><b>⚠️ Fraud se bachein:</b> Room dekhe bina advance paisa kabhi na bhejein. Jo owner bina room dikhaye advance maange, usse savdhaan rahein. Pehle room dekhein, owner se milein, phir hi paisa dein. Shaq ho to humein WhatsApp karein: <b>+91 85430 83014</b>.</div>
+</div></section>
+
+<section id="owner" style="background:#eef2f9"><div class="wrap">
+<h2>🏠 Apna Room Rent Par Daalein — Free</h2>
+<p class="sub">Form bharein, listing seedha humare WhatsApp par aayegi. Hum verify karke room yahan live kar denge. Listing bilkul free hai.</p>
+<form class="formbox" id="ownerForm">
+<div class="fgrid">
+<div><label>Aapka naam *</label><input required name="name" placeholder="Poora naam"></div>
+<div><label>WhatsApp number *</label><input required name="phone" inputmode="tel" placeholder="10 digit number"></div>
+<div><label>City *</label><input required name="city" placeholder="Jaise: Robertsganj"></div>
+<div><label>Area / Mohalla *</label><input required name="area" placeholder="Jaise: Bus Stand ke paas"></div>
+<div><label>Mahina rent (₹) *</label><input required name="rent" inputmode="numeric" placeholder="Jaise: 4000"></div>
+<div><label>Deposit / Advance (₹)</label><input name="deposit" inputmode="numeric" placeholder="Jaise: 4000"></div>
+<div><label>Room type</label><select name="type"><option>Single Room</option><option>1BHK</option><option>2BHK</option><option>PG / Hostel</option><option>Shop / Godown</option></select></div>
+<div><label>Kiske liye</label><select name="forWhom"><option>Family</option><option>Student</option><option>Bachelor</option><option>Girls</option><option>Sab ke liye</option></select></div>
+<div class="full"><label>Suvidhayein (facilities)</label><input name="facilities" placeholder="Jaise: paani 24 ghante, bijli, bathroom attached, kitchen, parking"></div>
+<div class="full"><label>Room ke baare me kuch aur</label><textarea name="note" rows="3" placeholder="Jaise: dusri manzil, market 5 minute, photos WhatsApp par bhej dunga"></textarea></div>
+</div>
+<p style="font-size:13px;color:var(--muted);margin:12px 0">📸 Photos: form bhejne ke baad WhatsApp chat me room ki 4–5 saaf photos bhej dein. Photos wale room jaldi rent par jaate hain.</p>
+<button class="btn green" type="submit">WhatsApp par Listing Bhejein →</button>
+</form>
+</div></section>
+
+<section><div class="wrap">
+<h2>💰 Charges — saaf aur simple</h2>
+<div class="steps">
+<div class="step"><h3>Tenant (room lene wala)</h3><p style="font-size:22px;font-weight:800;color:var(--green)">₹0 — Bilkul Free</p><p>Room khojna, dekhna aur book karna free hai. Koi chhupa charge nahi.</p></div>
+<div class="step"><h3>Owner (room dene wala)</h3><p style="font-size:22px;font-weight:800">Listing Free</p><p>Room rent par chadh jaye tabhi ek baar ka chhota success fee: <b>pehle mahine ke rent ka 25%</b> ya <b>₹499</b>, jo kam ho. Room na chadhe to kuch nahi.</p></div>
+<div class="step"><h3>Verified Visit</h3><p style="font-size:22px;font-weight:800">₹199 <small style="font-size:13px;color:var(--muted)">(optional)</small></p><p>Humari team room par aakar photos aur jaanch karke "Visited ✓" badge degi. Verified room jaldi rent par jaata hai.</p></div>
+</div>
+</div></section>
+
+<div class="wrap"><!-- ADSTERRA SLOT 2: yahan is site ka apna Social Bar / banner code lagega -->
+<div class="adslot">Advertisement</div></div>
+
+<section><div class="wrap">
+<h2>Aksar puche jaane wale sawaal</h2>
+<details><summary>Room book kaise karun?</summary><p>Room pasand aaye to "Enquiry / Book Karein" dabayein ya seedha WhatsApp karein. Hum owner se baat karke room dikhane ka time fix kar denge. Room dekhne ke baad hi advance dein.</p></details>
+<details><summary>Owner ko paisa kab dena hai?</summary><p>Listing free hai. Jab room rent par chadh jaye, tab ek baar ka success fee (pehle mahine rent ka 25% ya ₹499, jo kam ho). Usse pehle kuch nahi.</p></details>
+<details><summary>Kya tenant se koi charge hai?</summary><p>Nahi, tenant ke liye sab free hai.</p></details>
+<details><summary>Mera room kis city me daal sakta hun?</summary><p>Kisi bhi city me. Abhi humara focus Robertsganj, Sonbhadra aur Varanasi hai, lekin listing pure India se le rahe hain.</p></details>
+<details><summary>Advance fraud se kaise bachein?</summary><p>Room dekhe bina advance kabhi na bhejein. Verified badge wala room chunein, owner se milkar hi paisa dein.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+<p><b style="color:#fff">RoomMitra</b> — by Mahesh Kumar, Robertsganj, Sonbhadra (UP)</p>
+<p>WhatsApp: <a href="https://wa.me/918543083014" target="_blank" rel="noopener" style="color:var(--gold)">+91 85430 83014</a> · Room daalein, room khojein — dono free.</p>
+<p style="margin-top:8px;font-size:12px;opacity:.75">Sample listings sirf demo ke liye hain. Asli room ki jaankari enquiry par di jayegi.</p>
+</div></footer>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script>
+var WA="918543083014";
+// SAMPLE listings — demo only, real listings aane par yahi format me badle jayenge
+var LISTINGS=[
+{id:1,title:"Single Room, Bus Stand ke paas",city:"Robertsganj",area:"Bus Stand",rent:3500,deposit:3500,type:"Single Room",forWhom:"Student",fac:["Attached bathroom","Paani 24 ghante","Market 5 min"],verified:"Visited",emoji:"🛏️",color:"#2b5ea7"},
+{id:2,title:"1BHK Family ke liye, shant mohalla",city:"Robertsganj",area:"Civil Lines",rent:6500,deposit:10000,type:"1BHK",forWhom:"Family",fac:["Kitchen","Parking","Balcony"],verified:"ID Checked",emoji:"🏠",color:"#128c4a"},
+{id:3,title:"PG Bed, khana ke saath",city:"Varanasi",area:"Lanka",rent:5000,deposit:2000,type:"PG / Hostel",forWhom:"Student",fac:["Khana included","Wi-Fi","Study table"],verified:"Owner Verified",emoji:"🎓",color:"#7b3fa0"},
+{id:4,title:"2BHK bada ghar, school ke paas",city:"Sonbhadra",area:"Robertsganj Road",rent:9000,deposit:15000,type:"2BHK",forWhom:"Family",fac:["2 bathroom","Parking","Chhat"],verified:"Visited",emoji:"🏡",color:"#b45a1b"},
+{id:5,title:"Girls PG, safe area",city:"Varanasi",area:"Sigra",rent:4500,deposit:2000,type:"PG / Hostel",forWhom:"Girls",fac:["CCTV","Warden","Khana"],verified:"ID Checked",emoji:"🌸",color:"#c23b72"},
+{id:6,title:"Bachelor room, railway station paas",city:"Robertsganj",area:"Station Road",rent:3000,deposit:3000,type:"Single Room",forWhom:"Bachelor",fac:["Bijli included","Paani"],verified:"Owner Verified",emoji:"🚉",color:"#33691e"}
+];
+var state={city:"",budget:"",type:"",forWhom:"",sort:"new",verified:""};
+function fmt(n){return "₹"+n.toLocaleString("en-IN")}
+function render(){
+  var list=LISTINGS.filter(function(r){
+    if(state.city && (r.city+" "+r.area).toLowerCase().indexOf(state.city.toLowerCase())<0)return false;
+    if(state.budget && r.rent>+state.budget)return false;
+    if(state.type && r.type!==state.type)return false;
+    if(state.forWhom && r.forWhom!==state.forWhom)return false;
+    if(state.verified && !r.verified)return false;
+    return true;
+  });
+  if(state.sort==="low")list.sort(function(a,b){return a.rent-b.rent});
+  if(state.sort==="high")list.sort(function(a,b){return b.rent-a.rent});
+  document.getElementById("noResult").style.display=list.length?"none":"block";
+  document.getElementById("listings").innerHTML=list.map(function(r){
+    return '<article class="card"><div class="photo" style="background:'+r.color+'">'+r.emoji+
+    '<span class="sample">SAMPLE</span><span class="badge">✓ '+r.verified+'</span></div>'+
+    '<div class="body"><div class="rent">'+fmt(r.rent)+' <small>/ mahina · deposit '+fmt(r.deposit)+'</small></div>'+
+    '<h3 style="font-size:16px;margin:4px 0">'+r.title+'</h3>'+
+    '<div class="meta">📍 '+r.area+', '+r.city+' · '+r.type+' · '+r.forWhom+' ke liye</div>'+
+    '<div class="chips">'+r.fac.map(function(f){return '<span class="chip">'+f+'</span>'}).join("")+'</div>'+
+    '<button class="btn navy" onclick="openRoom('+r.id+')">Detail Dekhein / Book Karein</button></div></article>';
+  }).join("");
+}
+function openRoom(id){
+  var r=LISTINGS.filter(function(x){return x.id===id})[0];
+  var msg=encodeURIComponent("Namaste, mujhe ye room chahiye: "+r.title+" ("+r.area+", "+r.city+") rent "+fmt(r.rent)+"/mahina. Kya ye available hai? Room kab dekh sakta hun?");
+  document.getElementById("sheet").innerHTML=
+  '<button class="close" onclick="closeModal()">✕</button>'+
+  '<div class="photo" style="background:'+r.color+';border-radius:12px">'+r.emoji+'<span class="sample">SAMPLE LISTING</span></div>'+
+  '<h3 style="margin:14px 0 4px;font-size:20px">'+r.title+'</h3>'+
+  '<div class="rent">'+fmt(r.rent)+' <small>/ mahina · deposit '+fmt(r.deposit)+'</small></div>'+
+  '<div class="meta">📍 '+r.area+', '+r.city+' · '+r.type+' · '+r.forWhom+' ke liye · ✓ '+r.verified+'</div>'+
+  '<div class="chips">'+r.fac.map(function(f){return '<span class="chip">'+f+'</span>'}).join("")+'</div>'+
+  '<p style="font-size:14px;color:var(--muted)">Ye sample listing hai. Asli room, photos aur owner ki jaankari enquiry par milegi. Room dekhe bina advance na dein.</p>'+
+  '<form id="enquiryForm" style="margin-top:14px;display:grid;gap:10px">'+
+  '<div><label>Aapka naam</label><input required name="tname" placeholder="Poora naam"></div>'+
+  '<div><label>WhatsApp number</label><input required name="tphone" inputmode="tel" placeholder="10 digit number"></div>'+
+  '<div><label>Kab se chahiye / kuch aur</label><input name="tnote" placeholder="Jaise: 1 January se, 2 log rahenge"></div>'+
+  '<button class="btn green" type="submit">WhatsApp par Enquiry Bhejein →</button></form>'+
+  '<p style="text-align:center;margin-top:10px;font-size:14px">ya seedha <a href="https://wa.me/'+WA+'?text='+msg+'" target="_blank" rel="noopener"><b>WhatsApp karein</b></a></p>';
+  document.getElementById("modal").classList.add("open");
+  document.getElementById("enquiryForm").onsubmit=function(e){
+    e.preventDefault();
+    var f=new FormData(e.target);
+    var text="Namaste, main "+f.get("tname")+" ("+f.get("tphone")+"). Mujhe ye room chahiye: "+r.title+" ("+r.area+", "+r.city+") rent "+fmt(r.rent)+"/mahina. "+(f.get("tnote")||"");
+    window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(text),"_blank");
+  };
+}
+function closeModal(){document.getElementById("modal").classList.remove("open")}
+document.getElementById("modal").addEventListener("click",function(e){if(e.target===this)closeModal()});
+document.getElementById("searchForm").onsubmit=function(e){
+  e.preventDefault();
+  state.city=document.getElementById("qCity").value.trim();
+  state.budget=document.getElementById("qBudget").value;
+  state.type=document.getElementById("qType").value;
+  state.forWhom=document.getElementById("qFor").value;
+  render();
+  document.getElementById("listings").scrollIntoView({behavior:"smooth"});
+};
+document.getElementById("sort").onchange=function(){state.sort=this.value;render()};
+document.getElementById("onlyVerified").onchange=function(){state.verified=this.value;render()};
+document.getElementById("ownerForm").onsubmit=function(e){
+  e.preventDefault();
+  var f=new FormData(e.target);
+  var lines=["Namaste, main apna room rent par daalna chahta hun (RoomMitra):",
+  "Naam: "+f.get("name"),"WhatsApp: "+f.get("phone"),
+  "City: "+f.get("city")+", Area: "+f.get("area"),
+  "Rent: ₹"+f.get("rent")+"/mahina, Deposit: ₹"+(f.get("deposit")||"-"),
+  "Type: "+f.get("type")+", Kiske liye: "+f.get("forWhom"),
+  "Suvidhayein: "+(f.get("facilities")||"-"),
+  "Note: "+(f.get("note")||"-"),
+  "Photos main isi chat me bhej raha hun."];
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n")),"_blank");
+};
+render();
+</script>
+</body>
+</html>
