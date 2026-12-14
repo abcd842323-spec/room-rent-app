@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Security: strict CSP, extended only for Adsterra domain bauval.org (Native 32501604 / Social Bar 32501605, domain abcd842323-spec.github.io). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://bauval.org; style-src 'self' 'unsafe-inline' https://bauval.org; img-src 'self' data: https://bauval.org; frame-src https://bauval.org; connect-src https://bauval.org; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://bauval.org; style-src 'self' 'unsafe-inline' https://bauval.org; img-src 'self' data: blob: https://bauval.org; frame-src https://bauval.org; connect-src https://bauval.org; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>RoomMitra — Verified Rooms for Rent Worldwide | List Your Room — ₹199 Verified</title>
 <meta name="description" content="RoomMitra is a verified room-rent marketplace: find rooms, PG and flats for students, families and professionals worldwide, or list your room with full ID verification for ₹199. Owner ID verification, complaint support, tenant always free.">
@@ -107,6 +107,15 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 .qrplaceholder{width:170px;height:170px;margin:12px auto;border:2px dashed #b79b3a;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-weight:800;color:#7a5c00;background:#fff}
 .upibtn{display:block;text-align:center;background:var(--navy);color:#fff;text-decoration:none;padding:13px 18px;border-radius:10px;font-weight:900}
 .confirmbox{display:none;background:#e8f7ee;border:1.5px solid #8fd0a8;border-radius:14px;padding:17px;margin-top:16px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.uploadbox{border:2px dashed #b9c9e2;border-radius:14px;padding:16px;background:#f7faff;margin-top:6px}
+.uploadbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.uploadbtns .btn{width:auto;flex:1;min-width:150px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:12px}
+.thumb{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.thumb img{width:100%;height:82px;object-fit:cover;display:block}
+.thumb .rm{position:absolute;top:5px;right:5px;background:rgba(0,0,0,.72);color:#fff;border:0;width:28px;height:28px;border-radius:50%;font-size:15px;cursor:pointer;line-height:1}
+.thumb .sz{font-size:11px;color:var(--muted);padding:4px 7px}
 .privacybox{background:#eef6ff;border:1.5px solid #b9d4f5;border-radius:12px;padding:13px;font-size:14px}
 @media(min-width:640px){.modal{align-items:center}.sheet{border-radius:20px}}
 </style>
@@ -206,6 +215,19 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 <div class="full"><label data-i18n="oFac">Facilities</label><input name="facilities" maxlength="160" placeholder="e.g. 24h water, attached bathroom, kitchen, parking, Wi-Fi"></div>
 <div class="full"><label data-i18n="oNote">About the room</label><textarea name="note" rows="3" maxlength="400" placeholder="e.g. 2nd floor, market 5 minutes, photos will be sent on WhatsApp"></textarea></div>
 </div>
+<h3 style="margin:22px 0 6px" data-i18n="phH">📸 Room ki Photo (5 tak)</h3>
+<div class="uploadbox">
+<p class="note" data-i18n="phP">Apne room ki 4-5 saaf photo yahan chunein — room, bathroom, kitchen, bahar ka view. Photo yahin chhoti (compress) ho jayegi taaki jaldi bheji ja sake. Form bhejne ke baad ye photo WhatsApp par bhejni hogi, wahi se listing me lagegi.</p>
+<div class="uploadbtns">
+<button class="btn navy" type="button" id="phGalleryBtn" data-i18n="phBtn">🖼️ Gallery se Photo Chunein</button>
+<button class="btn" type="button" id="phCameraBtn" data-i18n="phCam">📷 Camera se Photo Lein</button>
+</div>
+<input type="file" id="phInput" accept="image/*" multiple hidden>
+<input type="file" id="phCamera" accept="image/*" capture="environment" hidden>
+<div class="thumbs" id="phThumbs"></div>
+<p class="note" id="phCount" style="margin-top:10px"></p>
+<p class="note" style="margin-top:6px" data-i18n="phPrivacy">🔒 Room ki photo listing me sabko dikhegi. ID ki photo isse alag hai — wo kabhi public nahi hogi, sirf private verification ke liye WhatsApp par bhejein.</p>
+</div>
 <h3 style="margin:22px 0 6px" data-i18n="idH">🪪 Owner Full ID Verification (required)</h3>
 <div class="privacybox" style="margin-bottom:14px" data-i18n="idP">🔒 Enter your FULL ID number here. It will NEVER be shown publicly or to any tenant, and this website does not store it. It goes privately only to Mahesh Kumar on WhatsApp, only for identity verification and for complaint / police action if any fraud happens. Keep your own phone safe — the ID travels inside your WhatsApp message. Wrong / fake ID = listing deleted, badge cancelled, permanent ban and complaint action.</div>
 <div class="fgrid">
@@ -222,7 +244,7 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 <div style="margin-top:14px"><label data-i18n="utrL">Payment UTR / Transaction ID *</label><input required name="utr" maxlength="30" placeholder="e.g. 412345678901" autocomplete="off"><p class="note" data-i18n="utrNote">Payment ke baad UPI app me dikhne wala UTR / Transaction ID yahan likhein, aur payment screenshot WhatsApp chat me bhejein. Bina UTR listing live nahi hogi.</p></div>
 </div>
 <div class="checkline" style="margin-top:16px"><input required type="checkbox" id="consent"><label for="consent" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--text);font-weight:600" data-i18n="consent">I confirm this room is mine / I am authorised to rent it, my FULL ID number and all details are true, and I agree to RoomMitra rules. I understand my full ID stays private with Mahesh Kumar only for verification and complaint/police action. Wrong/fake ID or fraud means my listing will be deleted, badge cancelled, I will be permanently banned, my ₹199 fee will not be refunded, and complaint action can be taken using my ID record.</label></div>
-<p class="note" style="margin:14px 0" data-i18n="photoNote">📸 After sending: share 4–5 clear room photos + ID photo + ₹199 payment screenshot in the WhatsApp chat. Listing goes live within 24 hours after payment + ID verification.</p>
+<p class="note" style="margin:14px 0" data-i18n="photoNote">📸 After sending: send your selected room photos (share button will appear below) + ID photo + ₹199 payment screenshot in the same WhatsApp chat. Listing goes live within 24 hours after payment + ID verification.</p>
 <p class="err" id="ownerErr"></p>
 <button class="btn green" type="submit" data-i18n="ownBtn">Pay ₹199 + Send Listing on WhatsApp →</button>
 <div class="confirmbox" id="ownerConfirm" role="status"></div>
@@ -341,11 +363,15 @@ fraudH:"⚠️ Fraud se bachein:",fraudP:"Room dekhe bina advance kabhi na bheje
 ownH:"🏠 Apna Room Daalein — ₹199, Full ID Verification",
 ownP:"Form me pura ID number bharein (private — kisi ko nahi dikhega), ₹199 listing + ID verification fee UPI se dein, details WhatsApp par bhejein. Payment aur ID verification ke baad 24 ghante me listing live hogi. ₹199 pehle commission me adjust ho jayega.",
 oName:"Aapka poora naam *",oPhone:"WhatsApp number (country code ke saath) *",oCountry:"Desh *",oCity:"Shahar *",oArea:"Area / Mohalla *",oRent:"Mahina rent *",oCurrency:"Rent currency",oDeposit:"Deposit / Advance",oType:"Room type",oFor:"Kiske liye",oFac:"Suvidhayein",oNote:"Room ke baare me",
+phH:"📸 Room ki Photo (5 tak)",
+phP:"Apne room ki 4-5 saaf photo yahan chunein — room, bathroom, kitchen, bahar ka view. Photo yahin chhoti (compress) ho jayegi taaki jaldi bheji ja sake. Form bhejne ke baad ye photo WhatsApp par bhejni hogi, wahi se listing me lagegi.",
+phBtn:"🖼️ Gallery se Photo Chunein",phCam:"📷 Camera se Photo Lein",
+phPrivacy:"🔒 Room ki photo listing me sabko dikhegi. ID ki photo isse alag hai — wo kabhi public nahi hogi, sirf private verification ke liye WhatsApp par bhejein.",
 idH:"🪪 Owner Full ID Verification (zaroori hai)",
 idP:"🔒 Yahan apna POORA ID number likhein. Ye public ya tenant ko KABHI nahi dikhega, aur ye website use store nahi karti. Ye sirf Mahesh Kumar ke paas private WhatsApp par jata hai — sirf pehchan verify karne aur galat/fraud hone par complaint/police action ke liye. Apna phone safe rakhein, ID aapke WhatsApp message ke andar jayega. Galat/jhoothi ID = listing delete, badge cancel, permanent ban aur complaint action.",
 idType:"ID type *",idFull:"Pura ID number (private) *",idName:"ID par likha naam *",payH:"💳 Listing + ID Verification Fee: ₹199 (ek baar)",payP:"Room list karne ke liye UPI se ₹199 dein. Payment aur ID verification ke baad hi 24 ghante me listing live hogi. Details galat/jhoothi nikli to listing nahi lagegi aur fee wapas nahi milegi (fraud rokne ke liye). Galti humari ho to pura refund milega. Ye ₹199 pehle commission me adjust ho jayega — matlab aakhir me extra charge nahi hai. Tenant hamesha free hai.",qrText:"UPI QR yahan lagega ₹199 8543083014@mbk",payBtn:"📱 UPI App se ₹199 Pay Karein",utrL:"Payment UTR / Transaction ID *",utrNote:"Payment ke baad UPI app me dikhne wala UTR / Transaction ID yahan likhein, aur payment screenshot WhatsApp chat me bhejein. Bina UTR listing live nahi hogi.",
 consent:"Main confirm karta hun ye room mera hai / mujhe rent par dene ka adhikar hai, mera POORA ID number aur saari jaankari sahi hai, aur main RoomMitra rules se sahmat hun. Main samajhta hun mera pura ID sirf Mahesh Kumar ke paas private rahega, verification aur complaint/police action ke liye. Galat/jhoothi ID ya fraud par meri listing delete hogi, badge cancel hoga, main permanent ban hounga, ₹199 fee wapas nahi milegi, aur ID record se complaint action ho sakega.",
-photoNote:"📸 Form bhejne ke baad WhatsApp chat me room ki 4–5 saaf photos + ID photo + ₹199 payment screenshot bhejein. Payment aur ID verification ke baad 24 ghante me listing live hogi.",
+photoNote:"📸 Form bhejne ke baad chuni hui room photos (neeche share button aayega) + ID photo + ₹199 payment screenshot usi WhatsApp chat me bhejein. Payment aur ID verification ke baad 24 ghante me listing live hogi.",
 ownBtn:"₹199 Pay karke WhatsApp par Listing Bhejein →",
 chargeH:"💰 Charges — saaf aur simple",ch1H:"Tenant",ch1P:"Bilkul free — khojna, dekhna, book karna. Koi chhupa charge nahi, kisi bhi desh me.",
 ch2H:"Owner",ch2Price:"₹199 Listing + ID Verification",ch2P:"Ek baar ₹199 listing + pura ID verification ke liye (pehle commission me adjust). Room rent ho jaye to success fee: pehle mahine rent ka 25% ya ₹499, jo kam ho, usme se ₹199 pehle diya hua kam ho jayega. Payment + ID check ke baad 24 ghante me listing live.",
@@ -393,6 +419,7 @@ function applyLang(){
   var _ih=document.getElementById("idHint");if(_ih&&typeof idHintText==="function")_ih.textContent=idHintText();
   document.getElementById("langEn").classList.toggle("active",LANG==="en");
   document.getElementById("langHi").classList.toggle("active",LANG==="hi");
+  if(typeof updatePhotoUI==="function")updatePhotoUI();
   render();
 }
 function render(){
@@ -408,7 +435,7 @@ function render(){
   if(state.sort==="high")list.sort(function(a,b){return b.rent-a.rent});
   document.getElementById("noResult").style.display=list.length?"none":"block";
   var html=list.map(function(r){
-    return '<article class="card"><div class="photo" style="background:'+esc(r.color)+'">'+esc(r.emoji)+
+    return '<article class="card"><div class="photo" style="background:'+esc(r.color)+'">'+(r.photo?'<img src="'+esc(r.photo)+'" alt="'+esc(r.title)+' photo" loading="lazy">':esc(r.emoji))+
     '<span class="sample">SAMPLE</span><span class="badge">✓ '+esc(r.verified)+'</span></div>'+
     '<div class="body"><div class="rent">'+esc(money(r.rent))+'<small>'+esc(perMonth())+' · '+esc(depLabel())+esc(money(r.deposit))+'</small></div>'+
     '<h3 style="font-size:16px;margin:4px 0">'+esc(r.title)+'</h3>'+
@@ -425,7 +452,7 @@ function openRoom(id){
   var sheet=document.getElementById("sheet");
   sheet.innerHTML=
   '<button class="close" id="closeBtn" type="button">✕</button>'+
-  '<div class="photo" style="background:'+esc(r.color)+';border-radius:12px">'+esc(r.emoji)+'<span class="sample">SAMPLE LISTING</span></div>'+
+  '<div class="photo" style="background:'+esc(r.color)+';border-radius:12px">'+(r.photo?'<img src="'+esc(r.photo)+'" alt="'+esc(r.title)+' photo">':esc(r.emoji))+'<span class="sample">SAMPLE LISTING</span></div>'+
   '<h3 style="margin:14px 0 4px;font-size:20px">'+esc(r.title)+'</h3>'+
   '<div class="rent">'+esc(money(r.rent))+'<small>'+esc(perMonth())+' · '+esc(depLabel())+esc(money(r.deposit))+'</small></div>'+
   '<div class="meta">📍 '+esc(r.area)+', '+esc(r.city)+', '+esc(r.country)+' · '+esc(r.type)+' · '+esc(r.forWhom)+' · ✓ '+esc(r.verified)+'</div>'+
@@ -503,6 +530,69 @@ function validFullId(type,raw){
   if(type==="Voter ID")return /^[A-Z]{3}[0-9]{7}$/.test(v);
   return /^[0-9A-Z]{6,20}$/.test(v);
 }
+
+/* ---- Room photo select / preview / compress (browser me hi, site par save nahi hoti) ---- */
+var roomPhotos=[]; /* {file:File(compressed), url:objectURL} */
+var PH_MAX=5;
+function phText(en,hi){return LANG==="hi"?hi:en}
+function compressPhoto(file){
+  return new Promise(function(resolve){
+    if(!file.type||file.type.indexOf("image/")!==0)return resolve(null);
+    var url=URL.createObjectURL(file),img=new Image(),done=false;
+    function finish(r){if(done)return;done=true;resolve(r)}
+    setTimeout(function(){finish({file:file})},5000); /* photo load atke to original bhej do */
+    img.onload=function(){
+      try{
+        var max=1200,w=img.naturalWidth,h=img.naturalHeight;
+        if(!w||!h)throw new Error("bad image");
+        var scale=Math.min(1,max/Math.max(w,h));
+        var c=document.createElement("canvas");
+        c.width=Math.round(w*scale);c.height=Math.round(h*scale);
+        c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+        c.toBlob(function(blob){
+          URL.revokeObjectURL(url);
+          if(!blob)return finish({file:file});
+          var name=(file.name||"room-photo").replace(/\.[^.]+$/,"")+".jpg";
+          finish({file:new File([blob],name,{type:"image/jpeg"})});
+        },"image/jpeg",0.82);
+      }catch(e){URL.revokeObjectURL(url);finish({file:file})}
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);finish({file:file})}; /* HEIC jaise format: original rakho */
+    img.src=url;
+  });
+}
+function updatePhotoUI(){
+  var box=document.getElementById("phThumbs"),cnt=document.getElementById("phCount");
+  if(!box)return;
+  box.innerHTML=roomPhotos.map(function(p,i){
+    return '<div class="thumb"><img src="'+p.url+'" alt="Room photo '+(i+1)+'">'+
+    '<button class="rm" type="button" data-rm="'+i+'" aria-label="Photo hatayein">✕</button>'+
+    '<div class="sz">'+Math.max(1,Math.round(p.file.size/1024))+' KB</div></div>';
+  }).join("");
+  box.querySelectorAll("[data-rm]").forEach(function(b){b.addEventListener("click",function(){
+    var i=+b.getAttribute("data-rm");URL.revokeObjectURL(roomPhotos[i].url);roomPhotos.splice(i,1);updatePhotoUI();
+  })});
+  cnt.textContent=roomPhotos.length===0
+    ?phText("No photo selected yet. Rooms with photos rent faster.","Abhi koi photo nahi chuni. Photo wale room jaldi rent hote hain.")
+    :phText(roomPhotos.length+" / "+PH_MAX+" photos ready. These will be sent on WhatsApp after the form.",""+roomPhotos.length+" / "+PH_MAX+" photo taiyaar hain. Form ke baad ye WhatsApp par bhejni hongi.");
+}
+function addPhotos(fileList){
+  var files=Array.prototype.slice.call(fileList||[]);
+  var room=PH_MAX-roomPhotos.length;
+  if(room<=0){alert(phText("Maximum 5 photos. Remove one to add another.","Zyada se zyada 5 photo. Nayi daalne ke liye ek hatayein."));return}
+  if(files.length>room)alert(phText("Only first "+room+" photo(s) added — maximum 5.","Sirf pehli "+room+" photo judi — zyada se zyada 5."));
+  files.slice(0,room).forEach(function(f){
+    compressPhoto(f).then(function(r){
+      if(!r){alert(phText("That file is not a photo.","Wo file photo nahi hai."));return}
+      roomPhotos.push({file:r.file,url:URL.createObjectURL(r.file)});
+      updatePhotoUI();
+    });
+  });
+}
+document.getElementById("phGalleryBtn").addEventListener("click",function(){document.getElementById("phInput").click()});
+document.getElementById("phCameraBtn").addEventListener("click",function(){document.getElementById("phCamera").click()});
+document.getElementById("phInput").addEventListener("change",function(){addPhotos(this.files);this.value=""});
+document.getElementById("phCamera").addEventListener("change",function(){addPhotos(this.files);this.value=""});
 document.getElementById("ownerForm").addEventListener("submit",function(e){
   e.preventDefault();
   var f=new FormData(e.target),err=document.getElementById("ownerErr");
@@ -526,6 +616,7 @@ document.getElementById("ownerForm").addEventListener("submit",function(e){
   "Type: "+f.get("type")+", Kiske liye: "+f.get("forWhom"),
   "Suvidhayein: "+(f.get("facilities")||"-"),
   "Note: "+(f.get("note")||"-"),
+  "Room Photos: "+(roomPhotos.length?roomPhotos.length+" photo website par chuni hain, isi chat me bhej raha hun":"photo isi chat me bhej raha hun"),
   "— 🔒 PRIVATE ID VERIFICATION (kisi ko forward na karein) —",
   "ID Type: "+idType,"PURA ID NUMBER: "+idFull,"ID par Naam: "+f.get("idName"),
   "— 💳 PAYMENT ₹199 —",
@@ -537,7 +628,25 @@ document.getElementById("ownerForm").addEventListener("submit",function(e){
   box.innerHTML="<b>"+esc(LANG==="hi"?"✅ Listing bhej di gayi — Listing ID: ":"✅ Listing sent — Listing ID: ")+esc(lid)+"</b><br>"+
     esc(LANG==="hi"?"Aapka ID (masked): ":"Your ID (masked): ")+"<b>"+esc(masked)+"</b> — "+esc(LANG==="hi"?"pura ID sirf Mahesh Kumar ke paas private gaya hai, public/tenant ko kabhi nahi dikhega.":"full ID went privately only to Mahesh Kumar; it will never be shown publicly or to tenants.")+"<br>"+
     esc(LANG==="hi"?"Agla step: WhatsApp chat me room photos + ID photo + ₹199 payment screenshot bhejein. Payment + ID verify hone ke baad 24 ghante me listing live hogi. ₹199 pehle commission me adjust hoga.":"Next step: send room photos + ID photo + ₹199 payment screenshot in the WhatsApp chat. Listing goes live within 24 hours after payment + ID verification. ₹199 will be adjusted in your first commission.");
+  if(roomPhotos.length){
+    var files=roomPhotos.map(function(p){return p.file});
+    if(navigator.canShare&&navigator.canShare({files:files})){
+      box.innerHTML+="<br><br><b>"+esc(phText("📸 Now send your "+files.length+" room photo(s):","📸 Ab apni "+files.length+" room photo bhejein:"))+"</b><br>"+
+      esc(phText("Tap the button, choose WhatsApp, then choose the RoomMitra chat (+91 85430 83014).","Button dabayein, WhatsApp chunein, phir RoomMitra wali chat (+91 85430 83014) chunein."))+
+      '<br><button class="btn green" type="button" id="phShareBtn" style="margin-top:10px">'+esc(phText("📸 Share Room Photos on WhatsApp","📸 Room Photo WhatsApp par Bhejein"))+"</button>";
+    }else{
+      box.innerHTML+="<br><br><b>"+esc(phText("📸 Send your room photos in the same WhatsApp chat:","📸 Apni room photo usi WhatsApp chat me bhejein:"))+"</b> "+
+      esc(phText("open the chat, tap the attachment (📎) button and select your room photos. Photos are not saved on this website.","chat kholein, attachment (📎) button dabakar room ki photo chunein. Photo is website par save nahi hoti."));
+    }
+  }
   box.style.display="block";
+  var shareBtn=document.getElementById("phShareBtn");
+  if(shareBtn)shareBtn.addEventListener("click",function(){
+    navigator.share({files:roomPhotos.map(function(p){return p.file}),
+      title:"RoomMitra "+lid,
+      text:"RoomMitra Listing ID: "+lid+" — mere room ki photos. Kripya listing me lagayein."})
+    .catch(function(){/* user ne cancel kiya to kuch nahi */});
+  });
   box.scrollIntoView({behavior:"smooth",block:"center"});
   idFullEl.value="";idFullEl.type="password";document.getElementById("idEye").textContent="👁 Show";
 });
