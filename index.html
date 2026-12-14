@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Security: strict CSP. NOTE: when Adsterra codes are added later, extend script-src/img-src/frame-src for their domains only. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<!-- Security: strict CSP, extended only for Adsterra domain bauval.org (Native 32501604 / Social Bar 32501605, domain abcd842323-spec.github.io). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://bauval.org; style-src 'self' 'unsafe-inline' https://bauval.org; img-src 'self' data: https://bauval.org; frame-src https://bauval.org; connect-src https://bauval.org; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>RoomMitra — Verified Rooms for Rent Worldwide | List Your Room — ₹199 Verified</title>
 <meta name="description" content="RoomMitra is a verified room-rent marketplace: find rooms, PG and flats for students, families and professionals worldwide, or list your room with full ID verification for ₹199. Owner ID verification, complaint support, tenant always free.">
@@ -162,8 +162,9 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 <p id="noResult" style="display:none;color:var(--muted);margin-top:14px"><span data-i18n="noRes">No room found for this search yet in that city.</span> <a id="noResWa" href="https://wa.me/918543083014" target="_blank" rel="noopener noreferrer"><b data-i18n="noRes2">Tell us on WhatsApp</b></a><span data-i18n="noRes3"> — we will search for you.</span></p>
 </div></section>
 
-<div class="wrap"><!-- ADSTERRA SLOT 1: is site ke apne Native Banner code yahan lagega. Dusri site ka code kabhi nahi. CSP me Adsterra domain add karna hoga. -->
-<div class="adslot">Advertisement</div></div>
+<div class="wrap"><!-- ADSTERRA SLOT 1: Native Banner 32501604 (abcd842323-spec.github.io) -->
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/f2aab14137246b166ffab0c2f48eb225"></script>
+<div id="container-f2aab14137246b166ffab0c2f48eb225"></div></div>
 
 <section><div class="wrap">
 <h2 data-i18n="howH">How RoomMitra works</h2>
@@ -237,8 +238,8 @@ footer a{color:var(--gold);text-decoration:none;font-weight:700}
 </div>
 </div></section>
 
-<div class="wrap"><!-- ADSTERRA SLOT 2: is site ke apne ad code yahan. -->
-<div class="adslot">Advertisement</div></div>
+<div class="wrap"><!-- ADSTERRA SLOT 2: Social Bar 32501605 (abcd842323-spec.github.io) -->
+<script data-cfasync="false" src="https://bauval.org/14/b26c99f8ab4002c619dc2e982f8e61aa"></script></div>
 
 <section id="complaint"><div class="wrap">
 <h2 data-i18n="compH">🛡️ Complaint karein / File a Complaint</h2>
